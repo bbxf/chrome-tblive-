@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>弹幕监控控制面板</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 400px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Microsoft YaHei', sans-serif;
+            background: #f5f7fa;
+            padding: 16px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h2 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: #e6f7e6;
+            color: #28a745;
+        }
+
+        .status-inactive {
+            background: #ffe6e6;
+            color: #dc3545;
+        }
+
+        .control-section {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 8px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 4px;
+        }
+
+        .info-text {
+            font-size: 12px;
+            color: #6c757d;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e9ecef;
+            margin: 12px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>📺 淘宝直播弹幕监控</h2>
+        <span id="statusBadge" class="status-badge status-inactive">未启动</span>
+    </div>
+
+    <div class="control-section">
+        <button id="toggleBtn" class="btn btn-primary">开始捕获</button>
+        <button id="openDashboardBtn" class="btn btn-secondary">打开可视化大屏</button>
+        
+        <div class="divider"></div>
+        
+        <button id="exportBtn" class="btn btn-success">导出 Excel</button>
+        <button id="clearBtn" class="btn btn-danger">清空数据</button>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalCount">0</div>
+                <div class="stat-label">总弹幕数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="userCount">0</div>
+                <div class="stat-label">活跃用户</div>
+            </div>
+        </div>
+
+        <p class="info-text">
+            💡 提示：请先在淘宝直播页面点击"开始捕获"，然后返回此面板查看统计。
+        </p>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
